@@ -7,10 +7,10 @@ Per pubblicare: doppio clic su `Claude outputs/pubblica-sito.bat` (fa il push su
 
 | Cosa | Dove |
 |---|---|
-| Pagine del sito | i file `.html` nella cartella principale (index, swarovski, mahmood, christina, mayhem-ball, feid, romancero, muse, paper...) |
+| Pagine del sito | i file `.html` nella cartella principale (index, mahmood, christina, mayhem-ball, feid, romancero, muse, paper...) |
 | Pagine servizi per Google | `3d-title-animation.html`, `3d-logo-treatments.html`, `album-artwork.html` |
 | Pagine nascoste (non indicizzate) | `rd.html`, `myke_towers.html`, `salmo_ranch.html`, `privacy.html`, `404.html` |
-| Vecchi indirizzi che rimandano alle pagine nuove | `about`, `contact`, `work`, `christina-aguilera`, `feid-x-sprite`, `swarovski-arianagrande`, `researchanddevelopment` e la cartella `it/` |
+| Vecchi indirizzi che rimandano alle pagine nuove | `about`, `contact`, `work`, `christina-aguilera`, `feid-x-sprite`, `researchanddevelopment` e la cartella `it/` |
 | Immagini e video del sito | `assets/images/` |
 | Stile, font, script | `assets/css/`, `assets/fonts/`, `assets/js/` |
 | Plugin da scaricare | `assets/files/` |
