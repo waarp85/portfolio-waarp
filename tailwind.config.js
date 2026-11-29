@@ -9,7 +9,7 @@ module.exports = {
         neutral: {
           50: '#121211', 100: '#1c1c1a', 200: '#2a2a27', 300: '#3d3d39', 400: '#55554f',
           500: '#6e6e69', 600: '#8c8c87', 700: '#bdbdb8', 800: '#dadad6', 850: '#e4e4e0',
-          900: '#ecece9', 950: '#f5f5f3',
+          900: '#ecece9', 950: '#ffffff',
         },
       },
       fontFamily: { sans: ['Geist', 'Inter', 'sans-serif'], mono: ['Geist', 'Inter', 'sans-serif'] },
