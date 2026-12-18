@@ -48,6 +48,24 @@ if(film){
  const play=()=>film.play().catch(()=>{});
  film.onplay=film.onpause=()=>{player.classList.toggle('playing',!film.paused);pb.setAttribute('aria-label',(film.paused?'Play':'Pause')+' showreel')};
  film.onclick=pb.onclick=()=>{paused=!film.paused;if(paused)film.pause();else play()};
+ const audioToggle=player.querySelector('.audio-toggle');
+ if(audioToggle){
+  const state=audioToggle.querySelector('.audio-state');
+  function updateAudio(){
+   const on=!film.muted && film.volume>0;
+   audioToggle.setAttribute('aria-pressed',String(on));
+   state.textContent=on?'ON':'OFF';
+   audioToggle.title=on?'Mute audio':'Enable audio';
+  }
+  audioToggle.addEventListener('click',()=>{
+   const mute=!film.muted && film.volume>0;
+   if(!film.volume)film.volume=1;
+   film.muted=mute;
+   updateAudio();
+  });
+  film.addEventListener('volumechange',updateAudio);
+  updateAudio();
+ }
  const isFull=()=>document.fullscreenElement||player.classList.contains('expanded');
  function sizeLabel(){fit.setAttribute('aria-label',isFull()?'Exit full screen':'Full screen')}
  fit.onclick=async()=>{
