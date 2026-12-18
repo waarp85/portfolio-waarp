@@ -1,0 +1,38 @@
+/* Homepage choreography. Geometry and type stay identical at rest. */
+.home main, .home .intro h1, .home .works.reveal{animation:none}
+.home .player:not(:fullscreen):not(.expanded){
+  aspect-ratio:16/9;
+  /* Match the original 64rem reel and 1.5rem page gutters inside .wrap. */
+  margin-inline:max(calc(1.5rem - var(--pad)), calc(50% - 32rem));
+}
+.home .player video{object-fit:contain}
+.home .intro h1{perspective:1050px}
+.home .word-window{display:inline-block;vertical-align:top;white-space:nowrap;clip-path:inset(-18% -.16em -20% -.16em)}
+.home .word-window>span{display:inline-block;transform-origin:20% 100%}
+.home .reel-mask{position:absolute;inset:0 -11%;display:flex;transform:skewX(-15deg);pointer-events:none;z-index:3;overflow:visible}
+.home .reel-mask i{display:block;flex:1;background:var(--bg);margin-right:-2px;transform-origin:center top}
+.home .mast:after{transform-origin:0 50%}
+.home .mast.drawing:after{animation:stroke-in .92s cubic-bezier(.68,0,.17,1) both}
+@keyframes stroke-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.home .roll-window{display:block;overflow:hidden;padding:.05em .12em;margin:-.05em -.12em}
+.home .roll-text{display:block;position:relative}
+.home .roll-text:after{content:attr(data-copy);position:absolute;left:0;top:118%;white-space:nowrap}
+.home .roll-window{clip-path:inset(0)}
+.home .brand .symbol{overflow:hidden}
+.home .split,.home footer .line,.home .end{position:relative;border-top:0;padding-top:calc(1px + var(--top,32px))}
+.home footer .line,.home .end{--top:24px}
+.home .split:before,.home footer .line:before,.home .end:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--rule);transform-origin:left}
+.home .trace:before{animation:stroke-in .8s cubic-bezier(.45,0,.12,1) both}
+@media(max-width:620px){.home .split{--top:20px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .home .roll-text{transition:transform .49s cubic-bezier(.21,.72,.16,1)}
+ .home a:hover .roll-text{transform:translateY(-118%)}
+ .home .card:not(:focus-visible) h3{transition:translate .42s cubic-bezier(.25,.8,.25,1)}
+ .home .works:not(.index) .card:hover h3{translate:5px 0}
+ .home .playGlyph,.home .fit svg,.home .switch svg{transition:scale .34s cubic-bezier(.18,.79,.37,1.8)}
+ .home .play:hover .playGlyph,.home .fit:hover svg,.home .switch button:hover svg{scale:1.16}
+}
+@media(prefers-reduced-motion:reduce){
+ .home .reel-mask{display:none}
+ .home .roll-text:after{display:none}
+}
